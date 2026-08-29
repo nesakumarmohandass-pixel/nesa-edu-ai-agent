@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.venv/
+*/.venv/
+__pycache__/
+*/__pycache__/
+*.pyc
+
+# Next.js Build Output
+.next/
+*/.next/
+out/
+*/out/
+
+# Environment Variables & Secrets (NEVER PUSH TO GITHUB)
+.env
+.env*
+*.env
+**/.env
+**/.env*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs & System
+*.log
+.DS_Store
+Thumbs.db
