@@ -18,7 +18,7 @@ NESA EDU AI Agent is an autonomous, adaptive AI teaching partner that helps Indi
 
 | Layer | Technology |
 |-------|-----------|
-| **AI Model** | Gemini 3.5 Flash (Google AI) |
+| **AI Model** | Gemini 3.5 Flash & Pro (Google Vertex AI) |
 | **Agent Framework** | Google ADK |
 | **Backend** | Python + FastAPI + SSE Streaming |
 | **Database** | Cloud Firestore |

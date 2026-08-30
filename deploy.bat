@@ -26,7 +26,12 @@ set /p GEMINI_KEY="Enter your Gemini API Key: "
 echo.
 echo [3/4] Deploying Backend to Cloud Run...
 cd backend
-call gcloud run deploy nesa-edu-backend --source . --region us-central1 --allow-unauthenticated --set-env-vars "GEMINI_API_KEY=%GEMINI_KEY%,SKIP_AUTH=true,GEMINI_MODEL=gemini-2.5-flash" --memory 1Gi
+call gcloud run deploy nesa-edu-backend ^
+  --source ./backend ^
+  --region us-central1 ^
+  --allow-unauthenticated ^
+  --project inbound-source-485217-q8 ^
+  --set-env-vars "GOOGLE_CLOUD_PROJECT=inbound-source-485217-q8,SKIP_AUTH=true,GEMINI_MODEL=gemini-3.5-flash" --memory 1Gi
 
 for /f "tokens=*" %%i in ('gcloud run services describe nesa-edu-backend --platform managed --region us-central1 --format "value(status.url)"') do set BACKEND_URL=%%i
 

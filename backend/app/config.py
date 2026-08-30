@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     app_name: str = "nesa-edu-agent"
     google_cloud_project: str = "inbound-source-485217-q8"
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
-    gemini_model: str = "gemini-3.6-flash"
+    gemini_model: str = "gemini-3.5-flash"
     firestore_database: str = "(default)"
     cors_origins: str = "http://localhost:3000,http://localhost:5173"
     skip_auth: bool = True
