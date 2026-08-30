@@ -13,10 +13,10 @@ const engines = [
   // Create & Engage (9)
   { key: 'canvas', name: 'Interactive Canvas App', icon: '🎮', category: 'Create & Engage', description: 'Single-file HTML5 interactive learning app with games, timed quiz & certificate.' },
   { key: 'notebooklm', name: 'NotebookLM Studio', icon: '🎧', category: 'Create & Engage', description: 'Prompts for Google NotebookLM audio deep-dive podcasts, study guides, and FAQs.' },
-  { key: 'image', name: 'AI Image Pack', icon: '🎨', category: 'Create & Engage', description: '8-10 detailed image generation prompts for diagrams, mascots, comics & infographics.' },
+  { key: 'image', name: 'Visual Diagram & Photo', icon: '🎨', category: 'Create & Engage', description: 'Live AI image generation, SVG vector diagrams, and Google Imagen 3 visual prompts.' },
   { key: 'infographic', name: 'Infographic Studio', icon: '📊', category: 'Create & Engage', description: 'Visual data summaries, comparison charts, and timelines in Indian visual styles.' },
   { key: 'sim3d', name: '3D Simulation', icon: '🧊', category: 'Create & Engage', description: 'Three.js interactive 3D educational models with orbit controls and annotations.' },
-  { key: 'video', name: 'Realistic Video Pack', icon: '🎬', category: 'Create & Engage', description: 'Storyboards and scripts formatted for Google Veo, Sora, and AI video generators.' },
+  { key: 'video', name: 'Video Storyboard', icon: '🎬', category: 'Create & Engage', description: '60-sec video scripts and storyboards formatted for Google Veo and AI video pipelines.' },
   { key: 'games', name: 'Games & Activities', icon: '🧩', category: 'Create & Engage', description: 'Match-up, quiz, crossword, sorting, odd-one-out, and role-play activities.' },
   { key: 'project', name: 'Project-Based Learning', icon: '🔧', category: 'Create & Engage', description: 'Hands-on experiential PBL projects with NEP 2020 rubrics and vocational links.' },
   { key: 'lab', name: 'Lab & Experiment Guide', icon: '🔬', category: 'Create & Engage', description: 'Step-by-step practical experiments with safety, viva voce & virtual lab alternatives.' },
@@ -50,160 +50,166 @@ export default function HomePage() {
   return (
     <>
       {/* Navigation */}
-      <nav className="nav">
-        <div className="nav-container">
-          <Link href="/" className="brand">
-            <span>🏫 NESA EDU</span>
-            <span className="brand-badge">AI AGENT</span>
+      <nav className="master-header" style={{ position: 'sticky', top: 0, zIndex: 100 }}>
+        <div className="brand-section">
+          <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div className="brand-icon-box">🏫</div>
+            <div>
+              <div className="brand-name">NESA EDU</div>
+              <div className="brand-tag">AI AGENT</div>
+            </div>
           </Link>
+        </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <span className="badge badge-glow">
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#00F0B5', display: 'inline-block' }}></span>
-              Gemini 2.5 Flash
-            </span>
-            <Link href="/chat/" className="btn-primary">
-              Launch Agent Studio →
-            </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div className="hackathon-pill">
+            <span>⚡</span>
+            <span>Google Gemini 3.5 Flash · ADK</span>
           </div>
+
+          <Link href="/chat/" className="action-btn-sm" style={{ background: 'var(--primary-teal)', color: '#FFFFFF', padding: '8px 18px', fontSize: '13px', fontWeight: 'bold' }}>
+            Launch Studio →
+          </Link>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section style={{ padding: '80px 0 60px', textAlign: 'center', position: 'relative' }}>
-        <div className="container">
-          <div style={{ display: 'inline-flex', gap: '8px', marginBottom: '20px' }}>
-            <span className="badge" style={{ borderColor: 'var(--accent-saffron)', color: 'var(--accent-saffron)' }}>
-              🏆 All Things Agentic Hackathon 2026
-            </span>
-            <span className="badge">
-              Track: The Collaborative Partner
-            </span>
-          </div>
-
-          <h1 style={{ fontSize: 'clamp(32px, 5vw, 62px)', lineHeight: 1.15, marginBottom: '20px', maxWidth: '960px', margin: '0 auto 20px' }}>
-            India&apos;s First <span className="gradient-text">Self-Learning</span> AI Teaching Partner
-          </h1>
-
-          <p style={{ fontSize: 'clamp(16px, 2vw, 19px)', color: 'var(--text-secondary)', maxWidth: '780px', margin: '0 auto 36px' }}>
-            30 Specialized AI Engines × 33 Subjects × 12 Classes × All Indian Boards. Aligned to <strong>NEP 2020</strong> & <strong>NCF 2023</strong>. Powered by Google Gemini 2.5 & Google ADK.
-          </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '48px' }}>
-            <Link href="/chat/" className="btn-primary" style={{ padding: '14px 32px', fontSize: '16px' }}>
-              🚀 Start Generating Lesson Materials
-            </Link>
-            <a href="#engines" className="btn-ghost" style={{ padding: '14px 24px', fontSize: '15px' }}>
-              Explore 30 Engines ↓
-            </a>
-          </div>
-
-          {/* Stats Bar */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '16px', maxWidth: '880px', margin: '0 auto' }}>
-            {[
-              { num: '30', label: 'AI Engines' },
-              { num: '33+', label: 'Subjects' },
-              { num: '1-12', label: 'School Classes' },
-              { num: '22', label: 'Scheduled Languages' },
-              { num: '100%', label: 'NEP 2020 Aligned' },
-            ].map((st, i) => (
-              <div key={i} className="card" style={{ padding: '16px', textAlign: 'center' }}>
-                <div style={{ fontSize: '26px', fontWeight: 800, color: 'var(--accent-teal)', fontFamily: 'var(--font-display)' }}>
-                  {st.num}
-                </div>
-                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                  {st.label}
-                </div>
-              </div>
-            ))}
-          </div>
+      <section style={{ padding: '70px 20px 50px', textAlign: 'center', maxWidth: '1050px', margin: '0 auto' }}>
+        <div style={{ display: 'inline-flex', gap: '8px', marginBottom: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <span className="hackathon-pill" style={{ background: 'rgba(234, 88, 12, 0.1)', color: 'var(--accent-saffron)', borderColor: 'rgba(234, 88, 12, 0.3)' }}>
+            🏆 All Things Agentic Hackathon 2026
+          </span>
+          <span className="hackathon-pill">
+            Track: The Collaborative Partner
+          </span>
         </div>
-      </section>
 
-      {/* 30 AI Engines Grid Section */}
-      <section id="engines" style={{ padding: '60px 0 80px' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <span className="badge badge-glow" style={{ marginBottom: '12px' }}>Comprehensive Co-Pilot Suite</span>
-            <h2 style={{ fontSize: '36px', marginBottom: '12px' }}>30 Specialized AI Engines</h2>
-            <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
-              Every engine is configured with deep domain prompts, Bloom&apos;s Taxonomy, and inclusive Indian education standards.
-            </p>
-          </div>
+        <h1 style={{ fontSize: 'clamp(32px, 5vw, 54px)', lineHeight: 1.15, fontWeight: 800, marginBottom: '20px', color: 'var(--text-heading)', fontFamily: 'var(--font-display)' }}>
+          India&apos;s First <span style={{ color: 'var(--accent-saffron)' }}>Self-Learning</span> AI Teaching Partner
+        </h1>
 
-          {categories.map(cat => (
-            <div key={cat} style={{ marginBottom: '40px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-                <h3 style={{ fontSize: '20px', color: 'var(--text-primary)' }}>{cat}</h3>
-                <span className="badge" style={{ fontSize: '11px' }}>
-                  {engines.filter(e => e.category === cat).length} Engines
-                </span>
+        <p style={{ fontSize: 'clamp(15px, 2vw, 18px)', color: 'var(--text-secondary)', maxWidth: '780px', margin: '0 auto 36px', lineHeight: 1.6 }}>
+          30 Specialized AI Engines × 33 Subjects × 12 Classes × All Indian Boards. Aligned to <strong>NEP 2020</strong> & <strong>NCF 2023</strong>. Powered by <strong>Google Gemini 3.5 Flash & Google ADK</strong>.
+        </p>
+
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '14px', flexWrap: 'wrap', marginBottom: '44px' }}>
+          <Link href="/chat/" className="action-btn-sm" style={{ background: 'var(--primary-teal)', color: '#FFFFFF', padding: '14px 28px', fontSize: '15px', fontWeight: 'bold', borderRadius: '12px' }}>
+            🚀 Start Teaching with AI Co-Pilot
+          </Link>
+          <a href="#engines" className="action-btn-sm" style={{ padding: '14px 22px', fontSize: '15px', borderRadius: '12px' }}>
+            Explore All 30 Engines ↓
+          </a>
+        </div>
+
+        {/* Stats Bar */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '14px', maxWidth: '840px', margin: '0 auto' }}>
+          {[
+            { num: '30', label: 'AI Engines' },
+            { num: '33+', label: 'Subjects' },
+            { num: '1-12', label: 'School Grades' },
+            { num: '22', label: 'Indian Languages' },
+            { num: '100%', label: 'NEP 2020 Aligned' },
+          ].map((st, i) => (
+            <div key={i} className="starter-action-card" style={{ textAlign: 'center', padding: '16px 12px' }}>
+              <div style={{ fontSize: '24px', fontWeight: 800, color: 'var(--primary-teal)', fontFamily: 'var(--font-display)' }}>
+                {st.num}
               </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
-                {engines
-                  .filter(e => e.category === cat)
-                  .map(eng => (
-                    <Link
-                      href={`/chat/`}
-                      key={eng.key}
-                      className="card"
-                      style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '24px' }}>{eng.icon}</span>
-                        <h4 style={{ fontSize: '16px', color: 'var(--text-primary)' }}>{eng.name}</h4>
-                      </div>
-                      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5, flex: 1 }}>
-                        {eng.description}
-                      </p>
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '4px' }}>
-                        <span style={{ fontSize: '12px', color: 'var(--accent-teal)', fontWeight: 600 }}>
-                          Launch Engine →
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
+              <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px', fontWeight: 600 }}>
+                {st.label}
               </div>
             </div>
           ))}
         </div>
       </section>
 
+      {/* 30 AI Engines Grid Section */}
+      <section id="engines" style={{ padding: '60px 20px 80px', maxWidth: '1100px', margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: '44px' }}>
+          <div style={{ display: 'inline-block', fontSize: '12px', fontWeight: 800, color: 'var(--primary-teal)', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>
+            Comprehensive Co-Pilot Suite
+          </div>
+          <h2 style={{ fontSize: '32px', fontWeight: 800, color: 'var(--text-heading)', marginBottom: '10px', fontFamily: 'var(--font-display)' }}>
+            30 Specialized AI Engines
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '640px', margin: '0 auto', fontSize: '14.5px' }}>
+            Every engine is configured with deep domain prompts, Bloom&apos;s Taxonomy, and inclusive Indian education standards.
+          </p>
+        </div>
+
+        {categories.map(cat => (
+          <div key={cat} style={{ marginBottom: '36px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)' }}>{cat}</h3>
+              <span className="hackathon-pill" style={{ fontSize: '11px', padding: '2px 8px' }}>
+                {engines.filter(e => e.category === cat).length} Tools
+              </span>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '14px' }}>
+              {engines
+                .filter(e => e.category === cat)
+                .map(eng => (
+                  <Link
+                    href={`/chat/`}
+                    key={eng.key}
+                    className="starter-action-card"
+                    style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ fontSize: '22px' }}>{eng.icon}</span>
+                      <h4 style={{ fontSize: '14.5px', fontWeight: 700, color: 'var(--text-main)' }}>{eng.name}</h4>
+                    </div>
+                    <p style={{ fontSize: '12.5px', color: 'var(--text-muted)', lineHeight: 1.45, flex: 1 }}>
+                      {eng.description}
+                    </p>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '4px' }}>
+                      <span style={{ fontSize: '11.5px', color: 'var(--primary-teal)', fontWeight: 700 }}>
+                        Launch Engine →
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
       {/* Self-Learning Architecture Feature Section */}
-      <section style={{ padding: '60px 0 80px', background: 'rgba(255, 255, 255, 0.01)', borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <span className="badge" style={{ borderColor: 'var(--accent-teal)', color: 'var(--accent-teal)', marginBottom: '12px' }}>
-              Continuous Improvement
-            </span>
-            <h2 style={{ fontSize: '36px', marginBottom: '12px' }}>How NESA Trains & Improves Itself</h2>
-            <p style={{ color: 'var(--text-secondary)', maxWidth: '620px', margin: '0 auto' }}>
-              Unlike static prompt generators, NESA learns from teacher feedback, corrections, and usage patterns.
+      <section style={{ padding: '60px 20px 80px', background: 'var(--bg-subtle)', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
+        <div style={{ maxWidth: '1050px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '44px' }}>
+            <div style={{ display: 'inline-block', fontSize: '12px', fontWeight: 800, color: 'var(--accent-saffron)', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>
+              Continuous Autonomous Improvement
+            </div>
+            <h2 style={{ fontSize: '32px', fontWeight: 800, color: 'var(--text-heading)', marginBottom: '10px', fontFamily: 'var(--font-display)' }}>
+              How NESA Learns & Adapts
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', maxWidth: '620px', margin: '0 auto', fontSize: '14.5px' }}>
+              Unlike static prompt bots, NESA learns from teacher feedback, corrections, and classroom patterns.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
-            <div className="card">
-              <div style={{ fontSize: '32px', marginBottom: '12px' }}>🧠</div>
-              <h3 style={{ fontSize: '18px', marginBottom: '8px' }}>Reflexion Memory Engine</h3>
-              <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+            <div className="hero-glass-card" style={{ marginBottom: 0, padding: '24px' }}>
+              <div style={{ fontSize: '28px', marginBottom: '10px' }}>🧠</div>
+              <h3 style={{ fontSize: '16px', fontWeight: 800, marginBottom: '6px', color: 'var(--text-main)' }}>Reflexion Memory Engine</h3>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 When a teacher corrects content (e.g. &quot;Use simpler formulas for Class 8&quot;), the agent derives a correction rule and stores it in Firestore to prevent repeating the mistake.
               </p>
             </div>
 
-            <div className="card">
-              <div style={{ fontSize: '32px', marginBottom: '12px' }}>📊</div>
-              <h3 style={{ fontSize: '18px', marginBottom: '8px' }}>Implicit Feedback Harvester</h3>
-              <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
+            <div className="hero-glass-card" style={{ marginBottom: 0, padding: '24px' }}>
+              <div style={{ fontSize: '28px', marginBottom: '10px' }}>📊</div>
+              <h3 style={{ fontSize: '16px', fontWeight: 800, marginBottom: '6px', color: 'var(--text-main)' }}>Implicit Feedback Harvester</h3>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 Tracks copy events, export frequency, generation speed, and ratings to dynamically reinforce high-performing pedagogical patterns across school boards.
               </p>
             </div>
 
-            <div className="card">
-              <div style={{ fontSize: '32px', marginBottom: '12px' }}>🇮🇳</div>
-              <h3 style={{ fontSize: '18px', marginBottom: '8px' }}>Panchpadi & UDL Alignment</h3>
-              <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
+            <div className="hero-glass-card" style={{ marginBottom: 0, padding: '24px' }}>
+              <div style={{ fontSize: '28px', marginBottom: '10px' }}>🇮🇳</div>
+              <h3 style={{ fontSize: '16px', fontWeight: 800, marginBottom: '6px', color: 'var(--text-main)' }}>Panchpadi & UDL Alignment</h3>
+              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 Embedded five-step Indian pedagogical cycle (Adhiti → Bodh → Abhyas → Prayog → Prasar) with modern terminology for Emerging Learners and Divyangjan students.
               </p>
             </div>
@@ -212,13 +218,13 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer style={{ padding: '40px 0', borderTop: '1px solid var(--border-subtle)', textAlign: 'center', color: 'var(--text-muted)', fontSize: '13px' }}>
-        <div className="container">
-          <p style={{ marginBottom: '8px' }}>
-            🏫 <strong>NESA EDU AI Agent</strong> · Built for the <strong>All Things Agentic Hackathon 2026</strong>
+      <footer style={{ padding: '36px 20px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '13px' }}>
+        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+          <p style={{ marginBottom: '8px', fontWeight: 700, color: 'var(--text-main)' }}>
+            🏫 NESA EDU AI Agent · Built for the All Things Agentic Hackathon 2026
           </p>
           <p>
-            Powered by Google Gemini 2.5 Flash · Google ADK · Cloud Run · Cloud Firestore · Firebase
+            Powered by <strong>Google Gemini 3.5 Flash</strong> · Google ADK · Google Cloud Run · Cloud Firestore
           </p>
         </div>
       </footer>

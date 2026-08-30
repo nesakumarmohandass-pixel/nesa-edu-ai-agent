@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NESA EDU AI AGENT - System Architecture Diagram</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: #0B0F19;
+    color: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 30px;
+  }
+  .diagram-container {
+    width: 1100px;
+    background: #111827;
+    border: 2px solid #1E293B;
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #2DD4BF;
+    letter-spacing: -0.5px;
+  }
+  .header p {
+    font-size: 13.5px;
+    color: #94A3B8;
+    margin-top: 4px;
+  }
+  .grid-layers {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .layer-card {
+    background: #1E293B;
+    border: 1.5px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .layer-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #38BDF8;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .component-box {
+    background: #0F172A;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+  }
+  .component-title {
+    font-weight: 700;
+    color: #F1F5F9;
+    margin-bottom: 2px;
+  }
+  .component-desc {
+    font-size: 11px;
+    color: #94A3B8;
+  }
+  .badge-pill {
+    display: inline-block;
+    background: rgba(45, 212, 191, 0.15);
+    color: #2DD4BF;
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10.5px;
+    font-weight: bold;
+    margin-top: 4px;
+  }
+  .footer-row {
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94A3B8;
+  }
+</style>
+</head>
+<body>
+
+<div class="diagram-container">
+  <div class="header">
+    <h1>🏫 NESA EDU AI AGENT — Architecture Blueprint</h1>
+    <p>All Things Agentic Hackathon 2026 · Track: The Collaborative Partner · Powered by Google Cloud & Gemini</p>
+  </div>
+
+  <div class="grid-layers">
+    <!-- Layer 1: Client / Presentation -->
+    <div class="layer-card" style="border-color: #0D9488;">
+      <div class="layer-title" style="color: #2DD4BF;">
+        <span>🖥️</span> Layer 1: Presentation (Next.js 14)
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">Dual-Mode Chat & Studio UI</div>
+        <div class="component-desc">Apple/Stripe-grade responsive interface with dark & light themes.</div>
+        <span class="badge-pill">TypeScript · Tailwind · SSE</span>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">Pan-India Context Selector</div>
+        <div class="component-desc">Authentic CBSE & State Boards (Grades 1-12, 33+ Subjects).</div>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">Multi-Modal Media Studio</div>
+        <div class="component-desc">SVG diagrams, Imagen 3 photo renderer & live Canvas HTML5 simulation player.</div>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">1-Click Classroom Export Dock</div>
+        <div class="component-desc">PDF printable sheets, Markdown (.md), Plain Text & Web Speech TTS audio.</div>
+      </div>
+    </div>
+
+    <!-- Layer 2: Agentic Compute -->
+    <div class="layer-card" style="border-color: #E8913D;">
+      <div class="layer-title" style="color: #FB923C;">
+        <span>⚙️</span> Layer 2: Compute (Google Cloud Run)
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">FastAPI SSE Streaming Gateway</div>
+        <div class="component-desc">Asynchronous streaming gateway with sub-50ms TTFT latency.</div>
+        <span class="badge-pill" style="color: #FB923C; background: rgba(251, 146, 60, 0.15); border-color: rgba(251, 146, 60, 0.3);">Python 3.11 · Docker</span>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">30 Specialized AI Engines Registry</div>
+        <div class="component-desc">Google ADK agentic routing for 5E Lesson Plans, Worksheets, HOTS & Socratic Tutor.</div>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">Reflexion Self-Learning Memory</div>
+        <div class="component-desc">Extracts teacher corrections & refines pedagogical rules autonomously.</div>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">NEP 2020 & NCF 2023 Panchpadi Guard</div>
+        <div class="component-desc">Ensures alignment with Bloom's taxonomy & inclusive UDL terminology.</div>
+      </div>
+    </div>
+
+    <!-- Layer 3: Intelligence & Storage -->
+    <div class="layer-card" style="border-color: #818CF8;">
+      <div class="layer-title" style="color: #A5B4FC;">
+        <span>⚡</span> Layer 3: Intelligence & GCP Storage
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">Google Gemini 3.5 & 2.5 Flash</div>
+        <div class="component-desc">Official google-genai SDK on Vertex AI with dynamic model cascade.</div>
+        <span class="badge-pill" style="color: #A5B4FC; background: rgba(165, 180, 252, 0.15); border-color: rgba(165, 180, 252, 0.3);">Vertex AI · Google GenAI</span>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">Google Cloud Firestore</div>
+        <div class="component-desc">Persistent teacher profiles, session histories & Reflexion memory vectors.</div>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">Google Imagen 3 & Multi-Modal Vision</div>
+        <div class="component-desc">8K visual prompts, SVG vectors & audio podcast script generation.</div>
+      </div>
+
+      <div class="component-box">
+        <div class="component-title">Firebase Authentication & CDN</div>
+        <div class="component-desc">Secure JWT authorization & global edge caching.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-row">
+    <div><strong>Repository:</strong> github.com/nesakumarmohandass-pixel/nesa-edu-ai-agent</div>
+    <div><strong>Developer:</strong> Nesakumar · All Things Agentic Hackathon 2026</div>
+  </div>
+</div>
+
+</body>
+</html>
