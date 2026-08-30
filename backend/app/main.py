@@ -24,9 +24,44 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+from fastapi.responses import HTMLResponse
+
+@app.get("/", response_class=HTMLResponse)
+def root():
+    return """
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>NESA EDU AI AGENT — Google Cloud Run API</title>
+        <style>
+          body { font-family: 'Segoe UI', -apple-system, sans-serif; background: #0B0F19; color: #F8FAFC; padding: 40px; text-align: center; }
+          .card { max-width: 600px; margin: 40px auto; background: #111827; border: 1px solid #1E293B; border-radius: 16px; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+          h1 { color: #2DD4BF; margin-bottom: 8px; font-size: 24px; }
+          p { color: #94A3B8; font-size: 14px; line-height: 1.6; }
+          .badge { display: inline-block; background: rgba(45, 212, 191, 0.15); color: #2DD4BF; border: 1px solid rgba(45, 212, 191, 0.3); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin: 12px 0; }
+          .links a { display: inline-block; margin: 6px 10px; color: #38BDF8; text-decoration: none; font-weight: 600; font-size: 13.5px; }
+          .links a:hover { text-decoration: underline; }
+        </style>
+      </head>
+      <body>
+        <div class="card">
+          <h1>🏫 NESA EDU AI AGENT API</h1>
+          <p>All Things Agentic Hackathon 2026 · Track: The Collaborative Partner</p>
+          <div class="badge">🟢 Live on Google Cloud Run (us-central1) · Gemini 3.5 Flash</div>
+          <p>India's First Self-Learning AI Teaching Partner with 30 Specialized Engines.</p>
+          <div class="links" style="margin-top: 24px; border-top: 1px solid #1E293B; padding-top: 16px;">
+            <a href="/api/health">⚡ /api/health</a>
+            <a href="/api/engines">📚 /api/engines (30 Tools)</a>
+            <a href="/docs">📖 /docs (Swagger API UI)</a>
+          </div>
+        </div>
+      </body>
+    </html>
+    """
+
 @app.get("/api/health")
 def health_check():
-    return {"status": "healthy", "app": settings.app_name, "version": "2.0.0"}
+    return {"status": "healthy", "app": settings.app_name, "version": "2.0.0", "engine_count": 30, "model": "gemini-3.5-flash"}
 
 @app.get("/api/engines")
 def get_engines():
